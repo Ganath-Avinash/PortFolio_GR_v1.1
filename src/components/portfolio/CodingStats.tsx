@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { SiLeetcode, SiGeeksforgeeks, SiHackerrank } from "react-icons/si";
 import { FiAward, FiStar, FiExternalLink } from "react-icons/fi";
+import Image from "next/image";
+import RatingChart from "./RatingChart";
 
 type LeetcodeData = {
   totalSolved: number;
@@ -196,6 +198,49 @@ export default function CodingStats() {
           <div className="relative z-10 mt-8 text-right">
             <div className="text-5xl font-black">{gfgSolved}</div>
             <div className="text-[10px] text-zinc-500 uppercase tracking-wider font-bold mt-1">Problems Solved</div>
+          </div>
+        </motion.div>
+
+
+        {/* Contest rating graph */}
+        <motion.div
+          variants={itemVariants}
+          style={{ willChange: "transform, opacity" }}
+          className="md:col-span-2 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 bg-white dark:bg-zinc-900 shadow-sm"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div className="flex items-center gap-4">
+              <div className="bg-orange-50 dark:bg-orange-500/10 p-3 rounded-2xl border border-orange-100 dark:border-orange-500/20">
+                <Image src="/imgs/stickers/leetcode.webp" alt="" width={32} height={32} className="w-8 h-8 object-contain" />
+              </div>
+              <div>
+                <h4 className="font-bold text-lg">Contest Rating</h4>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">LeetCode weekly and biweekly contests</p>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-4xl font-black">1509</div>
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-bold mt-1">Top 43% worldwide</div>
+            </div>
+          </div>
+          <RatingChart />
+        </motion.div>
+
+        {/* ICPC */}
+        <motion.div
+          variants={itemVariants}
+          whileHover={{ y: -5, scale: 1.02 }}
+          style={{ willChange: "transform, opacity" }}
+          className="border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 bg-white dark:bg-zinc-900 shadow-sm flex flex-col justify-between relative overflow-hidden group"
+        >
+          <div className="relative z-10">
+            <Image src="/imgs/stickers/icpc.webp" alt="ICPC logo" width={80} height={80} className="w-16 h-16 object-contain mb-4" />
+            <h4 className="font-bold text-lg">ICPC Regionals</h4>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Selected</p>
+          </div>
+          <div className="relative z-10 mt-8">
+            <div className="text-5xl font-black">Top 300</div>
+            <div className="text-[10px] text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-bold mt-1">in ICPC Prelims</div>
           </div>
         </motion.div>
 

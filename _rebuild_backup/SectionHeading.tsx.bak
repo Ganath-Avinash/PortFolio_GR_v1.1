@@ -1,0 +1,23 @@
+type SectionHeadingProps = {
+  id: string;
+  number?: string;
+  children: React.ReactNode;
+  intro?: string;
+};
+
+/** Plain, semantic section title: a number for rhythm (hidden from screen readers) and one h2. */
+export default function SectionHeading({ id, number, children, intro }: SectionHeadingProps) {
+  return (
+    <div className="mb-10 max-w-2xl">
+      {number && (
+        <p aria-hidden="true" className="mb-2 font-mono text-sm text-violet-700 dark:text-violet-300">
+          {number}
+        </p>
+      )}
+      <h2 id={id} className="text-3xl font-semibold tracking-tight md:text-4xl">
+        {children}
+      </h2>
+      {intro && <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">{intro}</p>}
+    </div>
+  );
+}

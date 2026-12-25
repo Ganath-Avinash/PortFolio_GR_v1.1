@@ -20,6 +20,13 @@ const achievements = [
     image: "/imgs/achievements/lc.png"
   },
   {
+    title: "ICPC Regionals - Selected, Top 300 in ICPC Prelims",
+    date: "2026",
+    description: "Qualified for the ICPC Regionals after placing in the top 300 in the ICPC Prelims.",
+    link: "https://drive.google.com/file/d/1Q6hwiRaVLRG3atbl_M4o9LHL_a784Gch/view?usp=sharing",
+    image: "/imgs/stickers/icpc.webp"
+  },
+  {
     title: "Top 6 in Code Auction @ AVV GFG",
     date: "Feb 2026",
     description: "Code Auction is an event where you bid for a problem then solve it. The highest one wins.",

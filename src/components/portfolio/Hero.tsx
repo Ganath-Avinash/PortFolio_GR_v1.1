@@ -51,13 +51,13 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row items-start gap-4">
             <a
               href="#skills"
-              className="w-full sm:w-auto text-center px-8 py-4 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium text-lg hover:scale-105 hover:shadow-xl hover:shadow-black/20 dark:hover:shadow-white/20 transition-all duration-300"
+              className="w-full sm:w-auto text-center px-8 py-4 bg-black dark:bg-zinc-300 text-white dark:text-black rounded-full font-medium text-lg hover:scale-105 hover:shadow-xl hover:shadow-black/20 dark:hover:shadow-white/20 transition-all duration-300"
             >
               Tech Skills
             </a>
             <a
               href="#coding-stats"
-              className="w-full sm:w-auto text-center px-8 py-4 border-2 border-zinc-200 dark:border-zinc-800 rounded-full font-medium text-lg hover:border-black dark:hover:border-white hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-300"
+              className="w-full sm:w-auto text-center px-8 py-4 border-2 border-zinc-200 dark:border-zinc-800 rounded-full font-medium text-lg hover:border-black dark:hover:border-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-300"
             >
               Coding Stats
             </a>

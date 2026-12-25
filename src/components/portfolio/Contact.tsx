@@ -1,5 +1,6 @@
 "use client";
 import SplitText from "../SplitText";
+import Globe from "./Globe";
 
 import { motion } from "framer-motion";
 import { Mail, CheckCircle2, XCircle } from "lucide-react";
@@ -70,7 +71,9 @@ export default function Contact() {
           <p className="text-zinc-500 font-semibold tracking-widest uppercase text-sm">Contact</p>
         </div>
 
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="order-2 lg:order-1"><Globe /></div>
+          <div className="order-1 lg:order-2 text-center lg:text-left">
           <p className="text-zinc-600 dark:text-zinc-400 mb-12">
             I'm always open to discussing research, development, and new opportunities.
           </p>
@@ -85,26 +88,26 @@ export default function Contact() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label htmlFor="name" className="text-sm font-medium">Name</label>
-              <input id="name" name="name" type="text" required className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="John Doe" disabled={status === "submitting"} />
+              <input id="name" name="name" type="text" required className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="Your name" disabled={status === "submitting"} />
             </div>
             <div className="space-y-2">
               <label htmlFor="email" className="text-sm font-medium">Email</label>
-              <input id="email" name="email" type="email" required className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="john@example.com" disabled={status === "submitting"} />
+              <input id="email" name="email" type="email" required className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="Your email" disabled={status === "submitting"} />
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label htmlFor="role" className="text-sm font-medium">Role</label>
-              <input id="role" name="role" type="text" className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="e.g. Recruiter, Founder" disabled={status === "submitting"} />
+              <input id="role" name="role" type="text" className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="Your role" disabled={status === "submitting"} />
             </div>
             <div className="space-y-2">
               <label htmlFor="subject" className="text-sm font-medium">Subject</label>
-              <input id="subject" name="subject" type="text" className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="Opportunity" disabled={status === "submitting"} />
+              <input id="subject" name="subject" type="text" className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="Subject" disabled={status === "submitting"} />
             </div>
           </div>
           <div className="space-y-2">
             <label htmlFor="message" className="text-sm font-medium">Message</label>
-            <textarea id="message" name="message" required rows={4} className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="Your message here..." disabled={status === "submitting"} />
+            <textarea id="message" name="message" required rows={4} className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent focus:ring-2 focus:ring-black dark:focus:ring-white outline-none transition-all disabled:opacity-50" placeholder="Your message" disabled={status === "submitting"} />
           </div>
           
           {status === "success" && (
@@ -122,7 +125,7 @@ export default function Contact() {
           )}
 
           <div className="space-y-3 pt-2">
-            <button type="submit" disabled={status === "submitting"} className="w-full py-4 bg-black dark:bg-white text-white dark:text-black rounded-xl font-bold hover:scale-[1.02] transition-transform disabled:opacity-70 disabled:hover:scale-100 flex items-center justify-center gap-2">
+            <button type="submit" disabled={status === "submitting"} className="w-full py-4 bg-black dark:bg-zinc-300 text-white dark:text-black rounded-xl font-bold hover:scale-[1.02] transition-transform disabled:opacity-70 disabled:hover:scale-100 flex items-center justify-center gap-2">
               {status === "submitting" ? (
                 <>
                   <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white dark:text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -139,7 +142,7 @@ export default function Contact() {
           </div>
         </motion.form>
 
-        <div className="mt-12 flex justify-center gap-6">
+        <div className="mt-12 flex justify-center lg:justify-start gap-6">
           <a href="https://github.com/Ganath-Avinash" target="_blank" rel="noopener noreferrer" className="p-3 bg-zinc-200 dark:bg-zinc-800 rounded-full hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors">
             <GithubIcon />
           </a>
@@ -150,6 +153,7 @@ export default function Contact() {
             <Mail size={24} />
           </a>
         </div>
+          </div>
         </div>
       </div>
     </section>

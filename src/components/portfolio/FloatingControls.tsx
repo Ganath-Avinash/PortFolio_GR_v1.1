@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { inkThemeTransition } from "@/lib/inkTransition";
 import { Moon, Sun, Eye, Download } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -21,7 +22,7 @@ export default function FloatingControls() {
         className="w-12 h-12 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hover:scale-110 active:scale-95 overflow-hidden"
         onClick={() => {
           const newTheme = theme === "dark" ? "light" : "dark";
-          setTheme(newTheme);
+          inkThemeTransition(newTheme, setTheme);
         }}
         aria-label="Toggle Theme"
       >
@@ -41,7 +42,7 @@ export default function FloatingControls() {
           }`}
         >
           <a
-            href="https://drive.google.com/file/d/151GO-3b-RRosGO6flJ6bRAM3SZrK3yTf/view?usp=sharing"
+            href="https://drive.google.com/file/d/1bUTRIGiDnVjmcPcXjR6VngXr9jBQ21PJ/view?usp=drive_link"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-lg hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap text-sm font-semibold"
@@ -50,8 +51,9 @@ export default function FloatingControls() {
             <Eye size={16} /> View
           </a>
           <a
-            href="/imgs/resume/Ganath_v2.pdf"
-            download="Ganath_Resume.pdf"
+            href="https://drive.google.com/uc?export=download&id=1bUTRIGiDnVjmcPcXjR6VngXr9jBQ21PJ"
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-lg hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap text-sm font-semibold"
             aria-label="Download Resume"
           >
@@ -61,7 +63,7 @@ export default function FloatingControls() {
         
         <div 
           onClick={() => setIsOpen(!isOpen)}
-          className="w-12 h-12 rounded-full bg-black dark:bg-white text-white dark:text-black shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer"
+          className="w-12 h-12 rounded-full bg-black dark:bg-zinc-300 text-white dark:text-black shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer"
         >
           <span className="font-bold text-xl">R</span>
         </div>

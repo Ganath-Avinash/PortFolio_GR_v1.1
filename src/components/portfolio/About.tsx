@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import SplitText from "../SplitText";
+import Signature from "./Signature";
 
 function TerminalAbout() {
   const codeSnippet = `{
@@ -10,8 +11,12 @@ function TerminalAbout() {
   "role": "B.Tech CSE Student",
   "location": "Chennai, India",
   "education": "Amrita Vishwa Vidyapeetham",
-  "focus": ["Full-Stack", "AI Integration"],
-  "status": "Building scalable solutions..."
+  "cgpa": "8.98 / 10",
+  "graduating": 2028,
+  "experience": "SDE Intern, AAI",
+  "focus": ["Full-Stack", "AI Integration", "RAG"],
+  "also": ["Games", "ESP32 projects"],
+  "status": "Open to internships"
 }`;
 
   const [text, setText] = useState("");
@@ -43,7 +48,7 @@ function TerminalAbout() {
       viewport={{ once: true, margin: "-100px" }}
       onViewportEnter={() => setStarted(true)}
       style={{ willChange: "transform, opacity" }}
-      className="w-full rounded-2xl overflow-hidden bg-[#1e1e1e] border border-zinc-800 shadow-2xl font-mono text-sm sm:text-base"
+      className="w-full h-full flex flex-col rounded-2xl overflow-hidden bg-[#1e1e1e] border border-zinc-800 shadow-2xl font-mono text-sm sm:text-base"
     >
       {/* Mac Window Header */}
       <div className="flex items-center px-4 py-3 bg-[#2d2d2d] border-b border-zinc-800">
@@ -55,8 +60,8 @@ function TerminalAbout() {
         <div className="mx-auto text-xs text-zinc-400">developer.json</div>
       </div>
       {/* Terminal Body */}
-      <div className="p-6 text-zinc-300 h-64 sm:h-72 overflow-y-auto">
-        <pre className="whitespace-pre-wrap leading-loose">
+      <div className="p-6 text-zinc-300 flex-1 min-h-[19rem] overflow-hidden flex items-center justify-center">
+        <pre className="whitespace-pre-wrap leading-loose" style={{ fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace" }}>
           <code dangerouslySetInnerHTML={{ __html: highlightedText }} />
           <motion.span
             animate={{ opacity: [1, 0] }}
@@ -72,7 +77,7 @@ function TerminalAbout() {
 export default function About() {
   return (
     <section id="about" className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -101,8 +106,13 @@ export default function About() {
               As a Software Developer Intern at the Airports Authority of India, I contributed to the development of an Asset Management System that streamlined asset tracking and management through a web-based platform. With experience in software development, research, and technical problem-solving, I enjoy leveraging technology to address real-world challenges and deliver impactful digital solutions.
             </p>
           </div>
+          <div className="mt-8 max-w-sm">
+            <Signature />
+            <p className="mt-1 text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Ganath Avinash G R</p>
+            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">SDE, AAI &amp; Student, AVV</p>
+          </div>
         </motion.div>
-        <div className="flex items-center justify-center">
+        <div className="flex items-stretch justify-center">
           <TerminalAbout />
         </div>
       </div>

@@ -1,0 +1,27 @@
+import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type ExtLinkProps = {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+};
+
+/** External link that opens in a new tab and says so to screen readers. */
+export default function ExtLink({ href, children, className }: ExtLinkProps) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        "inline-flex items-center gap-1 font-medium text-violet-700 underline underline-offset-4 hover:text-violet-900 dark:text-violet-300 dark:hover:text-violet-100",
+        className
+      )}
+    >
+      {children}
+      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import PersonSchema from "@/components/PersonSchema";
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -76,7 +81,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistMono.variable} antialiased min-h-screen flex flex-col font-sans overflow-x-hidden transition-colors duration-500`} suppressHydrationWarning>
+      <body className={`${geistMono.variable} ${jetbrainsMono.variable} antialiased min-h-screen flex flex-col font-sans overflow-x-hidden transition-colors duration-500`} suppressHydrationWarning>
         <PersonSchema />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}

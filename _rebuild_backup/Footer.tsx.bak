@@ -1,0 +1,30 @@
+import { links, person } from "@/data/content";
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-zinc-200 py-10 dark:border-zinc-800">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 text-sm text-zinc-600 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>
+          &copy; {new Date().getFullYear()} {person.name}. Built with Next.js and Tailwind CSS.
+        </p>
+        <ul className="flex gap-6">
+          <li>
+            <a className="underline underline-offset-4" href={links.github} target="_blank" rel="noopener noreferrer">
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a className="underline underline-offset-4" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a className="underline underline-offset-4" href={`mailto:${links.email}`}>
+              Email
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  );
+}

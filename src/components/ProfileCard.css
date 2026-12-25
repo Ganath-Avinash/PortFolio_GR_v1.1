@@ -150,3 +150,12 @@
 .dark .new-profile-card {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
+
+/* Dark mode: a bright white card hurts to look at, so the card goes dark too. */
+.dark .new-profile-card { background-color: #1c1c20; }
+.dark .new-profile-card-name { color: #e4e4e7; }
+.dark .new-profile-card-title { color: #a1a1aa; }
+.dark .new-profile-card-stat { color: #d4d4d8; }
+.dark .new-profile-card-stat svg { color: #a1a1aa; }
+.dark .new-profile-card-btn { background-color: #2e2e34; color: #e4e4e7; }
+.dark .new-profile-card-btn:hover { background-color: #3a3a42; }

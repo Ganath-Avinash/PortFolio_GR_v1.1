@@ -18,7 +18,7 @@ import Testimonials from "./Testimonials";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import FloatingControls from "./FloatingControls";
-import DotGrid from "../DotGrid";
+import GhostFibers from "../GhostFibers";
 export default function PortfolioGUI() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
@@ -56,18 +56,8 @@ export default function PortfolioGUI() {
 
   return (
     <div className="relative">
-      <div className="fixed inset-0 z-[0] pointer-events-none opacity-50 dark:opacity-40">
-        <DotGrid
-          dotSize={5}
-          gap={15}
-          baseColor={isDark ? "#3f3f46" : "#e4e4e7"}
-          activeColor={isDark ? "#ffffff" : "#000000"}
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
+      <div className="fixed inset-0 z-[0] pointer-events-none">
+        <GhostFibers glowColor={isDark ? "#ffffff" : "#18181b"} layers={3} twist={1.2} threads={72} fiberStyle="dots" depthOfField={0.85} hoverEffect="focus" intro={true} mouseInteraction={true} lightMode={!isDark} />
       </div>
       <div className="relative z-10">
         <CardNav
@@ -75,7 +65,7 @@ export default function PortfolioGUI() {
         items={navItems}
         baseColor={isDark ? "rgba(0,0,0,0.4)" : "rgba(255,255,255,0.7)"}
         menuColor={isDark ? "#fff" : "#000"}
-        buttonBgColor={isDark ? "#fff" : "#111"}
+        buttonBgColor={isDark ? "#d4d4d8" : "#111"}
         buttonTextColor={isDark ? "#000" : "#fff"}
       />
       <main className="flex-grow">

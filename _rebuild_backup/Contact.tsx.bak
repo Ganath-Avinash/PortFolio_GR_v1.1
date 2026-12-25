@@ -1,0 +1,145 @@
+"use client";
+
+import { useState } from "react";
+import { Mail } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import ExtLink from "./ExtLink";
+import { links } from "@/data/content";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+const field =
+  "mt-2 w-full rounded-lg border border-zinc-400 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-500 disabled:opacity-60 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-400";
+
+export default function Contact() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [message, setMessage] = useState("");
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    setMessage("Sending your message.");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data.entries())),
+      });
+      if (res.ok) {
+        setStatus("sent");
+        setMessage("Thank you. Your message is sent.");
+        form.reset();
+        return;
+      }
+      const body = await res.json().catch(() => null);
+      setStatus("error");
+      setMessage(body?.error ? `Could not send: ${body.error}.` : "Could not send your message.");
+    } catch {
+      setStatus("error");
+      setMessage("Could not reach the server. Check your connection and try again.");
+    }
+  }
+
+  const busy = status === "sending";
+
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 py-20">
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <SectionHeading
+            id="contact-title"
+            number="09"
+            intro="I am looking for an internship. If you have one, or a project that needs a developer, write to me."
+          >
+            Contact
+          </SectionHeading>
+          <ul className="space-y-3">
+            <li>
+              <a
+                href={`mailto:${links.email}`}
+                className="inline-flex items-center gap-2 font-medium text-violet-700 underline underline-offset-4 dark:text-violet-300"
+              >
+                <Mail aria-hidden="true" className="h-5 w-5" />
+                {links.email}
+              </a>
+            </li>
+            <li>
+              <ExtLink href={links.linkedin}>LinkedIn</ExtLink>
+            </li>
+            <li>
+              <ExtLink href={links.github}>GitHub</ExtLink>
+            </li>
+          </ul>
+        </div>
+
+        <form onSubmit={onSubmit} className="space-y-5" noValidate={false} aria-describedby="form-status">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="font-medium">
+                Name <span className="text-zinc-600 dark:text-zinc-400">(required)</span>
+              </label>
+              <input id="name" name="name" type="text" required autoComplete="name" maxLength={100} className={field} disabled={busy} />
+            </div>
+            <div>
+              <label htmlFor="email" className="font-medium">
+                Email <span className="text-zinc-600 dark:text-zinc-400">(required)</span>
+              </label>
+              <input id="email" name="email" type="email" required autoComplete="email" maxLength={200} className={field} disabled={busy} />
+            </div>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="role" className="font-medium">
+                Your role <span className="text-zinc-600 dark:text-zinc-400">(optional)</span>
+              </label>
+              <input id="role" name="role" type="text" autoComplete="organization-title" maxLength={100} className={field} disabled={busy} />
+            </div>
+            <div>
+              <label htmlFor="subject" className="font-medium">
+                Subject <span className="text-zinc-600 dark:text-zinc-400">(optional)</span>
+              </label>
+              <input id="subject" name="subject" type="text" maxLength={150} className={field} disabled={busy} />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="message" className="font-medium">
+              Message <span className="text-zinc-600 dark:text-zinc-400">(required)</span>
+            </label>
+            <textarea id="message" name="message" required rows={6} minLength={10} maxLength={3000} className={field} disabled={busy} />
+          </div>
+
+          {/* Spam trap. People never see or fill this. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label htmlFor="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              disabled={busy}
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-violet-700 px-8 text-base font-medium text-white hover:bg-violet-800 disabled:opacity-70 dark:bg-violet-300 dark:text-zinc-950 dark:hover:bg-violet-200"
+            >
+              {busy ? "Sending…" : "Send message"}
+            </button>
+            <p
+              id="form-status"
+              role={status === "error" ? "alert" : "status"}
+              aria-live={status === "error" ? "assertive" : "polite"}
+              className={
+                status === "error"
+                  ? "font-medium text-red-700 dark:text-red-300"
+                  : "font-medium text-emerald-800 dark:text-emerald-300"
+              }
+            >
+              {message}
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}

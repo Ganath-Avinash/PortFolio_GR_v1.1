@@ -55,7 +55,7 @@ export default function Certifications() {
           href="https://drive.google.com/drive/folders/1agfxKW_9oXmpmmlW1v_9UvoqxsP1GT9d?usp=sharing" 
           target="_blank" 
           rel="noopener noreferrer" 
-          className="px-8 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium text-sm hover:scale-105 transition-transform shadow-md"
+          className="px-8 py-3 bg-black dark:bg-zinc-300 text-white dark:text-black rounded-full font-medium text-sm hover:scale-105 transition-transform shadow-md"
         >
           View More
         </a>

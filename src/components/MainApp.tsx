@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Terminal from "./terminal/Terminal";
 import PortfolioGUI from "./portfolio/PortfolioGUI";
+import Loader from "./Loader";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -37,7 +38,11 @@ export default function MainApp() {
   }, [viewMode]);
 
   if (viewMode === "loading") {
-    return <div className="w-full min-h-screen bg-background" />;
+    return (
+      <div className="flex w-full min-h-screen items-center justify-center bg-background">
+        <Loader />
+      </div>
+    );
   }
 
   return (
@@ -86,12 +91,9 @@ export default function MainApp() {
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex flex-col items-center gap-4"
+              className="flex flex-col items-center"
             >
-              <div className="w-16 h-16 border-t-2 border-r-2 border-blue-500 rounded-full animate-spin" />
-              <p className="text-blue-500 font-mono text-sm tracking-widest uppercase">
-                Initializing Interface
-              </p>
+              <Loader label="Initializing interface" />
             </motion.div>
           </motion.div>
         )}
