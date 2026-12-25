@@ -54,12 +54,21 @@ export default function Globe() {
       markerElevation: 0.02,
     });
 
+    // Only draw while the globe is on screen: no GPU work for a canvas nobody can see.
+    let visible = true;
     const tick = () => {
+      frame = 0;
+      if (!visible) return;
       if (!dragging && !reduce && !document.hidden) phi += 0.004;
       globe.update({ phi, width: size() * 2, height: size() * 2 });
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
+    const watcher = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frame) frame = requestAnimationFrame(tick);
+    });
+    watcher.observe(canvas);
 
     const down = (e: PointerEvent) => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; };
     const move = (e: PointerEvent) => { if (!dragging) return; phi += (e.clientX - lastX) / 120; lastX = e.clientX; };
@@ -70,6 +79,7 @@ export default function Globe() {
     canvas.addEventListener("pointercancel", up);
 
     return () => {
+      watcher.disconnect();
       cancelAnimationFrame(frame);
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);

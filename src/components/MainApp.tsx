@@ -10,10 +10,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export type ViewMode = "terminal" | "transition" | "gui";
+export type ViewMode = "terminal" | "transition" | "gui" | "redirect";
+
+// Where v1 and v3 live. The terminal only passes the number, never a URL.
+const VERSION_URLS: Record<1 | 3, string> = {
+  1: "https://ganathavinash.me/PortFolio_GR/",
+  3: "https://deskfolio-gr.vercel.app/",
+};
+const VERSION_NAMES: Record<1 | 3, string> = { 1: "v1, the original portfolio", 3: "v3, Deskfolio" };
 
 export default function MainApp() {
   const [viewMode, setViewMode] = useState<ViewMode | "loading">("loading");
+  const [redirectTo, setRedirectTo] = useState<1 | 3 | null>(null);
 
   useEffect(() => {
     const hasSkipped = sessionStorage.getItem("portfolio_cli_skipped");
@@ -37,9 +45,16 @@ export default function MainApp() {
     }
   }, [viewMode]);
 
+  // Loading screen first, then leave for the other version.
+  useEffect(() => {
+    if (viewMode !== "redirect" || !redirectTo) return;
+    const t = setTimeout(() => window.location.assign(VERSION_URLS[redirectTo]), 2200);
+    return () => clearTimeout(t);
+  }, [viewMode, redirectTo]);
+
   if (viewMode === "loading") {
     return (
-      <div className="flex w-full min-h-screen items-center justify-center bg-background">
+      <div className="flex w-full min-h-screen items-center justify-center bg-white dark:bg-zinc-950">
         <Loader />
       </div>
     );
@@ -71,7 +86,24 @@ export default function MainApp() {
             <Terminal onLaunch={() => {
               sessionStorage.setItem("portfolio_cli_skipped", "true");
               setViewMode("transition");
+            }} onRedirect={(version) => {
+              setRedirectTo(version);
+              setViewMode("redirect");
             }} />
+          </motion.div>
+        )}
+
+        {viewMode === "redirect" && redirectTo && (
+          <motion.div
+            key="redirect"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+            className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-white dark:bg-zinc-950"
+          >
+            <Loader label={`Taking you to ${VERSION_NAMES[redirectTo]}`} />
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Taking you to {VERSION_NAMES[redirectTo]}</p>
           </motion.div>
         )}
 
@@ -82,7 +114,7 @@ export default function MainApp() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1 }}
-            className="absolute inset-0 z-50 flex items-center justify-center bg-background"
+            className="absolute inset-0 z-50 flex items-center justify-center bg-white dark:bg-zinc-950"
             onAnimationComplete={() => {
               setTimeout(() => setViewMode("gui"), 1500);
             }}

@@ -37,9 +37,9 @@ const steps: Step[] = [
     title: "College, years 1 and 2",
     place: "Amrita Vishwa Vidyapeetham, Chennai",
     image: "/imgs/stickers/amrita.webp",
-    text: "B.Tech in Computer Science and Engineering with a CGPA of 8.98. Maths and hardware basics first, then competitive coding.",
+    text: "B.Tech in Computer Science and Engineering with a CGPA of 8.98. The core first, then competitive coding on the side.",
     points: [
-      "Courses: Digital Electronics, Linear Algebra, Probability, Discrete Mathematics",
+      "Favourite subjects: DSA, SQL, ML",
       "Top 6 in the Code Auction at the AVV GFG chapter, Feb 2026",
       "Selected for ICPC Regionals, in the top 300 of the Prelims",
     ],

@@ -5,6 +5,8 @@ import { useTheme } from "next-themes";
 
 interface TerminalProps {
   onLaunch: () => void;
+  // v1 and v3 live on other sites, so MainApp shows the loading screen and redirects.
+  onRedirect: (version: 1 | 3) => void;
 }
 
 interface LogEntry {
@@ -22,13 +24,14 @@ const BOOT_SEQUENCE = [
   "System Ready.",
 ];
 
-export default function Terminal({ onLaunch }: TerminalProps) {
+export default function Terminal({ onLaunch, onRedirect }: TerminalProps) {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isBooting, setIsBooting] = useState(true);
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [welcomeLogs, setWelcomeLogs] = useState<LogEntry[]>([]);
+  const [choosing, setChoosing] = useState(false);
   
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -134,18 +137,40 @@ export default function Terminal({ onLaunch }: TerminalProps) {
 
     let output: React.ReactNode = "";
 
+    // "v1", "v2", "v3" always work. A bare "1", "2" or "3" works right after "gui".
+    const pick = trimmedCmd.replace(/^v/, "");
+    if (["1", "2", "3"].includes(pick) && (choosing || trimmedCmd.startsWith("v"))) {
+      setChoosing(false);
+      const version = Number(pick) as 1 | 2 | 3;
+      const note: Record<number, string> = {
+        1: "Taking you to v1, the original portfolio...",
+        2: "Preparing Portfolio Interface (v2)...",
+        3: "Taking you to v3, Deskfolio...",
+      };
+      setLogs((prev) => [
+        ...prev,
+        { id: `out-${Date.now()}`, type: "system", content: <span className="text-green-400">{note[version]}</span> },
+      ]);
+      setTimeout(() => (version === 2 ? onLaunch() : onRedirect(version)), 800);
+      return;
+    }
+    if (choosing) setChoosing(false);
+
     switch (trimmedCmd) {
       case "help":
         output = (
           <div className="space-y-1 text-zinc-300">
             <p>Available commands:</p>
-            <div className="grid grid-cols-[80px_1fr] gap-x-4 max-w-md">
+            <div className="grid grid-cols-[80px_1fr] gap-x-4 max-w-2xl">
               <span className="text-blue-400">help</span><span>Show this help message</span>
               <span className="text-blue-400">about</span><span>About Ganath Avinash G R</span>
               <span className="text-blue-400">skills</span><span>List technical skills</span>
               <span className="text-blue-400">projects</span><span>View featured projects</span>
               <span className="text-blue-400">clear</span><span>Clear the terminal output</span>
-              <span className="text-green-400 font-bold">gui</span><span>Launch visual portfolio interface</span>
+              <span className="text-green-400 font-bold">gui</span><span>Choose a version and launch it</span>
+              <span className="text-blue-400">v1</span><span>Open v1, the oldest (see how I have grown)</span>
+              <span className="text-blue-400">v2</span><span>Open v2, this one (preferred)</span>
+              <span className="text-blue-400">v3</span><span>Open v3, Deskfolio (preferred)</span>
             </div>
           </div>
         );
@@ -179,12 +204,12 @@ export default function Terminal({ onLaunch }: TerminalProps) {
           <div className="space-y-2">
             <p>Featured Projects:</p>
             <div className="pl-4 border-l-2 border-zinc-800 space-y-2 text-zinc-300">
-              <p>- AAI - Assets Management <span className="text-zinc-500">(Web-based IT asset tracking)</span></p>
-              <p>- RAG Triage <span className="text-zinc-500">(AI support ticket management)</span></p>
-              <p>- TrafficSense <span className="text-zinc-500">(Emissions analytics & forecasting)</span></p>
-              <p>- Wits & Bytes <span className="text-zinc-500">(Stock image discovery platform)</span></p>
-              <p>- Portfolio v1.1 <span className="text-zinc-500">(Interactive portfolio interface)</span></p>
-              <p>- Javascript Games <span className="text-zinc-500">(Browser-based logic games)</span></p>
+              <p>1. Assets Management <span className="text-zinc-500">(Web-based IT asset tracking)</span></p>
+              <p>2. CIRA <span className="text-zinc-500">(Student growth platform for the placement team)</span></p>
+              <p>3. Qrious <span className="text-zinc-500">(AI quantum computing learning platform)</span></p>
+              <p>4. ESP32 Console <span className="text-zinc-500">(Handheld retro gaming console)</span></p>
+              <p>5. PrepLens <span className="text-zinc-500">(Step through Python and SQL, line by line)</span></p>
+              <p>6. Secret Santa (AWS) <span className="text-zinc-500">(Gift exchange with quiet dropout repair)</span></p>
               <p className="text-blue-400 italic pt-2">Type 'gui' to see detailed project cards.</p>
             </div>
           </div>
@@ -194,12 +219,19 @@ export default function Terminal({ onLaunch }: TerminalProps) {
         setLogs([]); // Only clears the commands, not the welcome boot sequence
         return;
       case "gui":
-        setLogs((prev) => [
-          ...prev,
-          { id: `out-${Date.now()}`, type: "system", content: <span className="text-green-400">Preparing Portfolio Interface...</span> },
-        ]);
-        setTimeout(() => onLaunch(), 800);
-        return;
+        setChoosing(true);
+        output = (
+          <div className="space-y-1">
+            <p className="text-green-400">Which version do you want to see?</p>
+            <div className="grid grid-cols-[24px_32px_1fr] gap-x-3 max-w-2xl">
+              <span className="text-cyan-400 font-bold">1</span><span className="text-blue-400">v1</span><span>The oldest. See how I have grown over the years</span>
+              <span className="text-cyan-400 font-bold">2</span><span className="text-blue-400">v2</span><span><span className="text-green-400">Preferred.</span> This one, the latest</span>
+              <span className="text-cyan-400 font-bold">3</span><span className="text-blue-400">v3</span><span><span className="text-green-400">Preferred.</span> Deskfolio, a notebook on a desk</span>
+            </div>
+            <p className="text-zinc-400 pt-1">Versions 2 and 3 are the updated ones I recommend. Version 1 is there to show the journey. Type 1, 2 or 3.</p>
+          </div>
+        );
+        break;
       default:
         output = <span className="text-red-400">Command not found: {trimmedCmd}. Type 'help' for available commands.</span>;
     }

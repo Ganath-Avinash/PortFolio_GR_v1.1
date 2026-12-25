@@ -76,6 +76,7 @@ const projects: Project[] = [
     tech: ["React", "MongoDB"],
     live: "https://cira-rust-seven.vercel.app/",
     privateCode: true,
+    image: "/imgs/projects/cira.png",
   },
   {
     title: "TrafficSense",
@@ -104,6 +105,7 @@ const projects: Project[] = [
     description: "Detects a two-wheeler crash and texts the rider's location to their contacts. The rider can cancel a false alarm. A hackathon proof of concept.",
     tech: ["ESP32", "TinyML", "GPS", "GSM", "React"],
     code: gh("SentryX_EMB_IITM"),
+    image: "/imgs/projects/sentrx.png",
   },
   {
     title: "ESP32 Gaming Console",
@@ -112,6 +114,7 @@ const projects: Project[] = [
     description: "A handheld with four games, a 0.96 inch OLED screen and one button that does everything.",
     tech: ["C++", "ESP32", "OLED"],
     code: gh("Retro_Games_Handled_ESP32"),
+    image: "/imgs/projects/esp32.png",
   },
   {
     title: "Wits & Bytes",
