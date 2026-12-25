@@ -26,10 +26,12 @@ function LinkedinIcon() {
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("submitting");
+    setErrorMessage("");
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -54,8 +56,8 @@ export default function Contact() {
       } else {
         const errData = await res.json().catch(() => null);
         console.error("API Error Details:", errData);
+        setErrorMessage(typeof errData?.error === "string" ? errData.error : "");
         setStatus("error");
-        alert(`Error: ${errData?.details || "Failed to send email. Check console."}`);
       }
     } catch (error) {
       console.error("Fetch Error:", error);
@@ -120,7 +122,7 @@ export default function Contact() {
           {status === "error" && (
             <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900 rounded-xl flex items-center gap-3 text-red-700 dark:text-red-400">
               <XCircle className="w-5 h-5 shrink-0" />
-              <p className="text-sm font-medium">Failed to send message. Please try again or email me directly.</p>
+              <p className="text-sm font-medium" role="alert">{errorMessage || "Failed to send message."} Please try again or email me directly.</p>
             </div>
           )}
 
