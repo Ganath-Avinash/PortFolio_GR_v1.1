@@ -18,6 +18,7 @@ import Testimonials from "./Testimonials";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import FloatingControls from "./FloatingControls";
+import Lune from "../Lune";
 import GhostFibers from "../GhostFibers";
 export default function PortfolioGUI() {
   const { theme } = useTheme();
@@ -85,6 +86,7 @@ export default function PortfolioGUI() {
       </main>
       <Footer />
         <FloatingControls />
+        <Lune />
       </div>
     </div>
   );

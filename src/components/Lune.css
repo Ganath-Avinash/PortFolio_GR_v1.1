@@ -1,0 +1,171 @@
+/* Lune, the greeting character. Colours follow the site theme:
+   black orb with white eyes on the light theme, light orb with black eyes on the dark theme. */
+.lune {
+  --lune-orb-a: #3f3f46;
+  --lune-orb-b: #0a0a0a;
+  --lune-eye: #fafafa;
+  --lune-glow: rgba(0, 0, 0, 0.28);
+  --lune-card: #ffffff;
+  --lune-card-fg: #18181b;
+  --lune-border: rgba(0, 0, 0, 0.12);
+  --lune-muted: #71717a;
+  --lune-accent: #0a0a0a;
+  --lune-accent-fg: #fafafa;
+}
+.dark .lune {
+  --lune-orb-a: #fafafa;
+  --lune-orb-b: #a1a1aa;
+  --lune-eye: #0a0a0a;
+  --lune-glow: rgba(255, 255, 255, 0.28);
+  --lune-card: #18181b;
+  --lune-card-fg: #f4f4f5;
+  --lune-border: rgba(255, 255, 255, 0.14);
+  --lune-muted: #a1a1aa;
+  --lune-accent: #e4e4e7;
+  --lune-accent-fg: #0a0a0a;
+}
+
+.lune {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 76px;
+  height: 76px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.lune__orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, var(--lune-orb-a) 0%, var(--lune-orb-b) 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), 0 0 0 0 transparent;
+  transition: box-shadow 0.35s ease;
+  animation: lune-float 4s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+.lune:hover .lune__orb,
+.lune:focus-visible .lune__orb {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), 0 0 30px 6px var(--lune-glow);
+}
+.lune__orb.lune--pop { animation: lune-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+.lune__eyes { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.lune__eye {
+  position: absolute;
+  top: 24px;
+  width: 12px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--lune-eye);
+  transition: transform 0.09s;
+}
+.lune__eye::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--lune-orb-b);
+  opacity: 0.85;
+}
+.lune__eye--l { left: 21px; }
+.lune__eye--r { left: 43px; }
+.lune--blink .lune__eye { transform: scaleY(0.12); }
+.lune--squint .lune__eye { transform: scaleY(0.55); }
+
+.lune__bubble {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 16px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--lune-border);
+  background: var(--lune-card);
+  color: var(--lune-card-fg);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transform-origin: 10% 100%;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.lune__bubble::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 100%;
+  width: 10px;
+  height: 10px;
+  background: var(--lune-card);
+  border-right: 1px solid var(--lune-border);
+  border-bottom: 1px solid var(--lune-border);
+  transform: translateY(-5px) rotate(45deg);
+}
+.lune--open .lune__bubble { opacity: 1; transform: none; pointer-events: auto; }
+.lune__icon { width: 16px; height: 16px; flex: none; }
+.lune__typing::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  opacity: 0.8;
+}
+.lune__actions { display: flex; gap: 6px; }
+.lune__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--lune-accent);
+  color: var(--lune-accent-fg);
+  text-decoration: none;
+  cursor: pointer;
+}
+.lune__btn:hover { opacity: 0.85; }
+.lune__close {
+  all: unset;
+  cursor: pointer;
+  color: var(--lune-muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 2px 2px 6px;
+}
+.lune__close:hover { color: var(--lune-card-fg); }
+
+@keyframes lune-float { 50% { transform: translateY(-5px); } }
+@keyframes lune-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12, 0.86); }
+  60% { transform: scale(0.95, 1.08) translateY(-8px); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  .lune { left: 14px; bottom: 14px; width: 64px; height: 64px; }
+  .lune__eye { top: 20px; width: 10px; height: 20px; }
+  .lune__eye--l { left: 18px; }
+  .lune__eye--r { left: 36px; }
+  .lune__bubble { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune__orb { animation: none !important; }
+  .lune__bubble, .lune__eye { transition: none; }
+}
