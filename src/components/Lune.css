@@ -1,12 +1,13 @@
 /* Lune, the greeting character. Colours follow the site theme:
    black orb with white eyes on the light theme, light orb with black eyes on the dark theme. */
 .lune {
-  --lune-orb-a: #3f3f46;
-  --lune-orb-b: #0a0a0a;
-  --lune-eye: #d4d4d8;
-  --lune-eye-hi: #ffffff;
-  --lune-glint: #18181b;
-  --lune-glow: rgba(0, 0, 0, 0.28);
+  /* The character is white in both themes; only the speech bubble follows the theme. */
+  --lune-orb-a: #fafafa;
+  --lune-orb-b: #a1a1aa;
+  --lune-eye: #050505;
+  --lune-eye-hi: #2a2a2e;
+  --lune-glint: #ffffff;
+  --lune-glow: rgba(120, 120, 120, 0.35);
   --lune-card: #ffffff;
   --lune-card-fg: #18181b;
   --lune-border: rgba(0, 0, 0, 0.12);
@@ -15,11 +16,6 @@
   --lune-accent-fg: #fafafa;
 }
 .dark .lune {
-  --lune-orb-a: #fafafa;
-  --lune-orb-b: #a1a1aa;
-  --lune-eye: #050505;
-  --lune-eye-hi: #2a2a2e;
-  --lune-glint: #ffffff;
   --lune-glow: rgba(255, 255, 255, 0.28);
   --lune-card: #18181b;
   --lune-card-fg: #f4f4f5;
