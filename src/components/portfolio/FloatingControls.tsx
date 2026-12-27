@@ -2,13 +2,12 @@
 
 import { useTheme } from "next-themes";
 import { inkThemeTransition } from "@/lib/inkTransition";
-import { Moon, Sun, Eye, Download } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function FloatingControls() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -28,46 +27,6 @@ export default function FloatingControls() {
       >
         {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
       </button>
-
-      <div 
-        className="relative group"
-        onMouseEnter={() => setIsOpen(true)}
-        onMouseLeave={() => setIsOpen(false)}
-      >
-        <div 
-          className={`absolute bottom-full right-0 mb-3 flex flex-col gap-2 transition-all duration-300 ${
-            isOpen 
-              ? "opacity-100 visible translate-y-0" 
-              : "opacity-0 invisible translate-y-2"
-          }`}
-        >
-          <a
-            href="https://drive.google.com/file/d/1bUTRIGiDnVjmcPcXjR6VngXr9jBQ21PJ/view?usp=drive_link"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-lg hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap text-sm font-semibold"
-            aria-label="View Resume"
-          >
-            <Eye size={16} /> View
-          </a>
-          <a
-            href="https://drive.google.com/uc?export=download&id=1bUTRIGiDnVjmcPcXjR6VngXr9jBQ21PJ"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-lg hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap text-sm font-semibold"
-            aria-label="Download Resume"
-          >
-            <Download size={16} /> Download
-          </a>
-        </div>
-        
-        <div 
-          onClick={() => setIsOpen(!isOpen)}
-          className="w-12 h-12 rounded-full bg-black dark:bg-zinc-300 text-white dark:text-black shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer"
-        >
-          <span className="font-bold text-xl">R</span>
-        </div>
-      </div>
     </div>
   );
 }

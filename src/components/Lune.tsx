@@ -12,8 +12,8 @@ const RESUME_DOWNLOAD =
 
 // One step per touch, then it loops.
 const STEPS = [
-  { text: "Hi, I'm Lune. Need my resume?", actions: false },
-  { text: "Resume:", actions: true },
+  { text: "Hi, I'm Lune, a bot. Want his resume?", actions: false },
+  { text: "His resume:", actions: true },
   { text: "Thanks! Glad to help.", actions: false },
 ] as const;
 

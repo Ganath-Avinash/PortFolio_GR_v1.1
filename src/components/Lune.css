@@ -3,7 +3,9 @@
 .lune {
   --lune-orb-a: #3f3f46;
   --lune-orb-b: #0a0a0a;
-  --lune-eye: #fafafa;
+  --lune-eye: #d4d4d8;
+  --lune-eye-hi: #ffffff;
+  --lune-glint: #18181b;
   --lune-glow: rgba(0, 0, 0, 0.28);
   --lune-card: #ffffff;
   --lune-card-fg: #18181b;
@@ -15,7 +17,9 @@
 .dark .lune {
   --lune-orb-a: #fafafa;
   --lune-orb-b: #a1a1aa;
-  --lune-eye: #0a0a0a;
+  --lune-eye: #050505;
+  --lune-eye-hi: #2a2a2e;
+  --lune-glint: #ffffff;
   --lune-glow: rgba(255, 255, 255, 0.28);
   --lune-card: #18181b;
   --lune-card-fg: #f4f4f5;
@@ -27,11 +31,11 @@
 
 .lune {
   position: fixed;
-  left: 24px;
-  bottom: 24px;
+  right: 24px;
+  bottom: 84px; /* sits just above the 48px theme button at bottom-6 */
   z-index: 50;
-  width: 76px;
-  height: 76px;
+  width: 60px;
+  height: 60px;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -56,33 +60,33 @@
 .lune__eyes { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
 .lune__eye {
   position: absolute;
-  top: 24px;
-  width: 12px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--lune-eye);
+  top: 19px;
+  width: 10px;
+  height: 20px;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 40% 30%, var(--lune-eye-hi) 0%, var(--lune-eye) 70%);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.25);
   transition: transform 0.09s;
 }
+/* big and small catch-lights make the eyes read as wet, real eyes */
+.lune__eye::before,
 .lune__eye::after {
   content: "";
   position: absolute;
-  right: 2px;
-  top: 4px;
-  width: 3px;
-  height: 3px;
   border-radius: 50%;
-  background: var(--lune-orb-b);
-  opacity: 0.85;
+  background: var(--lune-glint);
 }
-.lune__eye--l { left: 21px; }
-.lune__eye--r { left: 43px; }
+.lune__eye::before { left: 2px; top: 3px; width: 3.5px; height: 3.5px; opacity: 0.95; }
+.lune__eye::after { right: 2px; bottom: 4px; width: 1.6px; height: 1.6px; opacity: 0.7; }
+.lune__eye--l { left: 16px; }
+.lune__eye--r { left: 34px; }
 .lune--blink .lune__eye { transform: scaleY(0.12); }
 .lune--squint .lune__eye { transform: scaleY(0.55); }
 
 .lune__bubble {
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 16px);
+  right: 0;
+  bottom: calc(100% + 14px);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -97,14 +101,14 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
   opacity: 0;
   transform: translateY(8px) scale(0.96);
-  transform-origin: 10% 100%;
+  transform-origin: 90% 100%;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .lune__bubble::after {
   content: "";
   position: absolute;
-  left: 30px;
+  right: 24px;
   top: 100%;
   width: 10px;
   height: 10px;
@@ -159,10 +163,10 @@
 }
 
 @media (max-width: 640px) {
-  .lune { left: 14px; bottom: 14px; width: 64px; height: 64px; }
-  .lune__eye { top: 20px; width: 10px; height: 20px; }
-  .lune__eye--l { left: 18px; }
-  .lune__eye--r { left: 36px; }
+  .lune { right: 18px; bottom: 78px; width: 52px; height: 52px; }
+  .lune__eye { top: 16px; width: 8px; height: 17px; }
+  .lune__eye--l { left: 14px; }
+  .lune__eye--r { left: 29px; }
   .lune__bubble { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
